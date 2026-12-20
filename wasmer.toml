@@ -1,19 +1,18 @@
 [package]
-name = "shandikaportofolio"
+name = "shandikakana/portofolio"
 version = "0.1.0"
-description = "Description for package shandikaportofolio"
+description = "Laravel portfolio shandika kanaya ganespati"
 
-# See more keys and definitions at https://docs.wasmer.io/registry/manifest
+[dependencies]
+"php/php" = "=8.3.4"
 
-[[module]]
-name = "shandikaportofolio"
-source = "shandikaportofolio.wasm"
-abi = "wasi"
-
-[module.interfaces]
-wasi = "0.1.0-unstable"
+[fs]
+"/app/" = "."
 
 [[command]]
-name = "shandikaportofolio"
-module = "shandikaportofolio"
+name = "run"
+module = "php/php:php"
 runner = "wasi"
+
+[command.annotations.wasi]
+main-args = ["-t", "/app/public", "-S", "localhost:8080"]
