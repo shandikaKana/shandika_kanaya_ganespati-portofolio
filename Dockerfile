@@ -1,24 +1,26 @@
-FROM php:8.3-cli
+FROM php:8.3-apache
 
-# Install ekstensi PHP yang dibutuhkan Laravel
+# Install ekstensi PHP yang dibutuhkan Laravel & MySQL
 RUN apt-get update && apt-get install -y \
-    git unzip libzip-dev libpng-dev libonig-dev libxml2-dev \
-    && docker-php-ext-install pdo_mysql mbstring zip exif pcntl bcmath gd \
-    && apt-get clean && rm -rf /var/lib/apt/lists/*
+    libpng-dev libonig-dev libxml2-dev zip unzip git curl \
+    && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd \
+    && a2enmod rewrite
+
+# Ubah DocumentRoot Apache ke folder /public milik Laravel
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
+RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
+    && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
 
 # Install Composer
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-WORKDIR /app
+WORKDIR /var/www/html
 COPY . .
 
-# Install dependensi Laravel
-RUN composer install --no-dev --optimize-autoloader --no-interaction
+# Install dependency Laravel & atur izin folder
+RUN composer install --no-dev --optimize-autoloader --no-interaction \
+    && chown -R www-data:www-data storage bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache
 
-# Buat folder cache & storage bisa ditulis
-RUN chmod -R 775 storage bootstrap/cache
-
-# Port default (sesuaikan dengan port yang diminta hosting, biasanya 8000 atau $PORT)
-EXPOSE 8000
-
-CMD sh -c "php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"
+EXPOSE 80
+CMD ["apache2-foreground"]
