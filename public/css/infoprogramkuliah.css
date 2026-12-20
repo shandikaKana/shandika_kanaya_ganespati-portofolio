@@ -1,0 +1,500 @@
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --bg-page: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #cbd5e1;
+    --border-focus: #3b82f6;
+    --danger: #ef4444;
+    --success-bg: #ecfdf5;
+    --success-text: #065f46;
+    --success-border: #a7f3d0;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --shadow-card:
+        0 10px 25px -5px rgba(15, 23, 42, 0.06),
+        0 4px 10px -2px rgba(15, 23, 42, 0.04);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family:
+        "Plus Jakarta Sans",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 24px 16px;
+}
+
+.page-wrapper {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    border: 1px solid #e2e8f0;
+    padding: 28px;
+}
+
+.card-header {
+    margin-bottom: 24px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 16px;
+}
+
+.card-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-title i {
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+}
+
+.card-subtitle {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+/* Alert */
+.alert {
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.alert-success {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid var(--success-border);
+}
+
+.alert-danger {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* Form Elements */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+}
+
+.form-label {
+    font-size: 0.925rem;
+    font-weight: 600;
+    color: var(--text-main);
+    text-transform: lowercase;
+}
+
+.form-label::first-letter {
+    text-transform: uppercase;
+}
+
+.form-label span.required {
+    color: var(--danger);
+    margin-left: 2px;
+}
+
+.select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.form-control {
+    width: 100%;
+    height: 48px;
+    padding: 0 40px 0 14px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background-color: #ffffff;
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md);
+    appearance: none;
+    -webkit-appearance: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3.5px rgba(59, 130, 246, 0.15);
+}
+
+.select-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+    font-size: 0.85rem;
+}
+
+/* Search Box di atas dropdown jurusan untuk memudahkan pencarian */
+.search-jurusan-box {
+    position: relative;
+    margin-bottom: 6px;
+}
+
+.search-jurusan-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 36px 0 36px;
+    font-family: inherit;
+    font-size: 0.875rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+}
+
+.search-jurusan-input:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: var(--border-focus);
+}
+
+.search-jurusan-box .icon-left {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.search-jurusan-box .clear-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: none;
+    font-size: 0.85rem;
+}
+
+/* Preview Badge */
+.preview-box {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.preview-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.preview-value {
+    font-size: 0.925rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* Buttons */
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.btn {
+    height: 46px;
+    padding: 0 22px;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.925rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+/* Tabel Daftar Tersimpan */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+th,
+td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+th {
+    background: #f8fafc;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.badge-jenjang {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.btn-delete {
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background 0.2s;
+}
+
+.btn-delete:hover {
+    background: #fecaca;
+}
+
+.error-text {
+    color: var(--danger);
+    font-size: 0.8rem;
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+           RESPONSIVE BREAKPOINTS (ANDROID, IPHONE, TABLET)
+           ========================================================================== */
+
+/* 1. iPhone SE / Compact Small (320px) */
+@media only screen and (max-width: 320px) {
+    body {
+        padding: 12px 8px;
+    }
+    .card {
+        padding: 16px 12px;
+        border-radius: 12px;
+    }
+    .card-title {
+        font-size: 1.05rem;
+        gap: 8px;
+    }
+    .card-title i {
+        padding: 7px;
+        font-size: 0.9rem;
+    }
+    .card-subtitle {
+        font-size: 0.78rem;
+    }
+    .form-control {
+        height: 42px;
+        font-size: 0.85rem;
+        padding: 0 32px 0 10px;
+    }
+    .search-jurusan-input {
+        height: 38px;
+        font-size: 0.8rem;
+    }
+    .form-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    .btn {
+        width: 100%;
+        height: 42px;
+        font-size: 0.85rem;
+    }
+    th,
+    td {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+}
+
+/* 2. Android & iPhone Standard (360px, 375px, 384px, 390px, 393px) */
+@media only screen and (min-width: 321px) and (max-width: 399px) {
+    body {
+        padding: 14px 10px;
+    }
+    .card {
+        padding: 18px 14px;
+        border-radius: 14px;
+    }
+    .card-title {
+        font-size: 1.15rem;
+    }
+    .form-control {
+        height: 44px;
+        font-size: 0.88rem;
+    }
+    .form-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    .btn {
+        width: 100%;
+        height: 44px;
+    }
+}
+
+/* 3. Android Large & iPhone Plus / Pro Max (402px, 410px, 412px, 414px, 420px, 428px, 430px, 440px, 466px) */
+@media only screen and (min-width: 400px) and (max-width: 480px) {
+    body {
+        padding: 16px 12px;
+    }
+    .card {
+        padding: 20px 16px;
+    }
+    .card-title {
+        font-size: 1.2rem;
+    }
+    .form-control {
+        height: 46px;
+        font-size: 0.92rem;
+    }
+    .form-actions {
+        flex-direction: column-reverse;
+        width: 100%;
+    }
+    .btn {
+        width: 100%;
+    }
+}
+
+/* 4. Tablet Portrait (768px, 800px, 820px, 834px) */
+@media only screen and (min-width: 768px) and (max-width: 850px) {
+    body {
+        padding: 28px 24px;
+    }
+    .page-wrapper {
+        max-width: 720px;
+    }
+    .form-grid {
+        grid-template-columns: 220px 1fr;
+        align-items: start;
+    }
+    /* Menyelaraskan posisi input jenjang dengan dropdown jurusan yang memiliki search box */
+    .jenjang-offset {
+        margin-top: 48px;
+    }
+    .form-actions {
+        flex-direction: row;
+    }
+}
+
+/* 5. iPhone Landscape Wide (890px) & Tablet Landscape (1114px) */
+@media only screen and (min-width: 851px) and (max-width: 1150px) {
+    body {
+        padding: 32px 28px;
+    }
+    .page-wrapper {
+        max-width: 880px;
+    }
+    .form-grid {
+        grid-template-columns: 240px 1fr;
+        align-items: start;
+    }
+    .jenjang-offset {
+        margin-top: 48px;
+    }
+}
+
+/* Desktop (> 1150px) */
+@media only screen and (min-width: 1151px) {
+    .form-grid {
+        grid-template-columns: 250px 1fr;
+        align-items: start;
+    }
+    .jenjang-offset {
+        margin-top: 48px;
+    }
+}

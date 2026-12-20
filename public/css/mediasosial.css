@@ -1,0 +1,408 @@
+:root {
+  --bg-page: #f3f4f6;
+  --bg-card: #ffffff;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --border-color: #d1d5db;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --success: #15803d;
+  --success-bg: #f0fdf4;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --transition: 0.22s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+.sosmed-page-wrapper {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+}
+
+.sosmed-card {
+  width: 100%;
+  max-width: 720px;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+  border: 1px solid #e5e7eb;
+}
+
+.sosmed-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.sosmed-header-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background-color: #eef2ff;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.sosmed-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.sosmed-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Alert */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.alert-success {
+  background-color: var(--success-bg);
+  color: var(--success);
+  border: 1px solid #bbf7d0;
+}
+
+.alert-error {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid #fecaca;
+}
+
+.alert ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+}
+
+/* Form */
+.sosmed-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  text-transform: lowercase;
+}
+
+.label-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.label-badge.wa { background-color: #16a34a; }
+.label-badge.ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
+.label-badge.tt { background-color: #111827; }
+.label-badge.gh { background-color: #24292f; }
+
+.input-wrapper {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.form-control {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.875rem;
+  font-size: 0.925rem;
+  color: var(--text-main);
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control::placeholder {
+  color: #9ca3af;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
+
+.form-control.is-invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.preview-link-btn {
+  width: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  background-color: #f9fafb;
+  text-decoration: none;
+  flex-shrink: 0;
+  opacity: 0.45;
+  pointer-events: none;
+  transition: all var(--transition);
+}
+
+.preview-link-btn.is-ready {
+  opacity: 1;
+  pointer-events: auto;
+  color: var(--primary);
+  background-color: #eef2ff;
+  border-color: #c7d2fe;
+}
+
+.preview-link-btn.is-ready:hover {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.form-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
+.form-hint code {
+  background-color: #f3f4f6;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.76rem;
+}
+
+.client-error,
+.server-error {
+  font-size: 0.8rem;
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.client-error:empty,
+.server-error:empty {
+  display: none;
+}
+
+/* Action Buttons */
+.sosmed-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+  background-color: #f9fafb;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   Android: 360px, 384px, 393px, 410px, 412px
+   iPhone: 320px, 360px, 375px, 390px, 393px, 402px, 414px, 420px, 428px, 430px, 440px, 466px, 890px
+   Tablet: 768px, 800px, 820px, 834px, 1114px
+   ========================================================= */
+
+/* Tablet & Landscape Mobile (768px - 1114px) */
+@media (max-width: 1114px) {
+  .sosmed-page-wrapper {
+    padding: 1.25rem;
+  }
+
+  .sosmed-card {
+    max-width: 680px;
+    padding: 1.75rem;
+  }
+}
+
+/* Portrait Tablet & iPhone Landscape (<= 890px) */
+@media (max-width: 890px) {
+  .sosmed-card {
+    max-width: 100%;
+    padding: 1.5rem;
+  }
+}
+
+/* Smartphone Standar & Besar (361px - 480px: iPhone 375-466px, Android 384-412px) */
+@media (max-width: 480px) {
+  .sosmed-page-wrapper {
+    padding: 0.85rem;
+    align-items: flex-start;
+  }
+
+  .sosmed-card {
+    padding: 1.25rem 1rem;
+    border-radius: 12px;
+  }
+
+  .sosmed-header {
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+    padding-bottom: 1rem;
+  }
+
+  .sosmed-header-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.05rem;
+  }
+
+  .sosmed-title {
+    font-size: 1.15rem;
+  }
+
+  .sosmed-subtitle {
+    font-size: 0.82rem;
+  }
+
+  .form-control {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .preview-link-btn {
+    width: 38px;
+  }
+
+  .sosmed-actions {
+    flex-direction: column-reverse;
+    gap: 0.6rem;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Smartphone Kecil (<= 360px: iPhone SE 320px, Android 360px) */
+@media (max-width: 360px) {
+  .sosmed-page-wrapper {
+    padding: 0.6rem;
+  }
+
+  .sosmed-card {
+    padding: 1rem 0.8rem;
+    border-radius: 10px;
+  }
+
+  .sosmed-title {
+    font-size: 1.05rem;
+  }
+
+  .sosmed-subtitle {
+    font-size: 0.78rem;
+  }
+
+  .form-label {
+    font-size: 0.85rem;
+  }
+
+  .label-badge {
+    width: 24px;
+    height: 24px;
+    font-size: 0.82rem;
+  }
+
+  .form-control {
+    padding: 0.58rem 0.65rem;
+    font-size: 0.82rem;
+  }
+
+  .preview-link-btn {
+    width: 35px;
+  }
+
+  .form-hint {
+    font-size: 0.72rem;
+  }
+}

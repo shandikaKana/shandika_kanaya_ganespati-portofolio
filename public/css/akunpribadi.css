@@ -1,0 +1,455 @@
+:root {
+  --bg-page: #f3f4f6;
+  --bg-card: #ffffff;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --border-color: #d1d5db;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: #eef2ff;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --success: #15803d;
+  --success-bg: #f0fdf4;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --transition: 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+.akun-page-wrapper {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+}
+
+.akun-card {
+  width: 100%;
+  max-width: 680px;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+  border: 1px solid #e5e7eb;
+}
+
+.akun-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.akun-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.akun-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.akun-subtitle code {
+  background-color: #f3f4f6;
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  font-size: 0.82rem;
+}
+
+/* Alert */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.alert-success {
+  background-color: var(--success-bg);
+  color: var(--success);
+  border: 1px solid #bbf7d0;
+}
+
+.alert-error {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid #fecaca;
+}
+
+.alert ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.15rem;
+}
+
+/* Circle Profile di Tengah & Button Edit Profile di Tengah */
+.profile-center-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem 0 0.5rem;
+}
+
+.profile-center-box.compact {
+  padding: 0 0 0.25rem;
+}
+
+.profile-circle-frame {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary-soft);
+  border: 4px solid #ffffff;
+  box-shadow: 0 0 0 3px var(--primary), 0 10px 20px -5px rgba(79, 70, 229, 0.25);
+  flex-shrink: 0;
+}
+
+.profile-circle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-circle-img.is-hidden,
+.profile-circle-placeholder.is-hidden {
+  display: none;
+}
+
+.profile-circle-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  color: var(--primary);
+}
+
+.profile-meta {
+  margin-top: 1.15rem;
+}
+
+.profile-name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.profile-role {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.profile-email {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
+.edit-profile-btn-wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/* Form */
+.akun-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  min-width: 0;
+}
+
+.form-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.form-control {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.7rem 0.875rem;
+  font-size: 0.925rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control::placeholder {
+  color: #9ca3af;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
+
+.form-control.is-invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+/* Upload Dropzone */
+.file-input-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.upload-dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem 1rem;
+  border: 1.5px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: #fafafa;
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--transition);
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.is-dragover,
+.upload-dropzone.has-file {
+  border-color: var(--primary);
+  background-color: var(--primary-soft);
+}
+
+.upload-dropzone.has-file {
+  border-style: solid;
+}
+
+.upload-dropzone.is-invalid {
+  border-color: var(--danger);
+  background-color: var(--danger-bg);
+}
+
+.upload-dropzone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.upload-icon {
+  font-size: 1.4rem;
+  color: var(--primary);
+}
+
+.upload-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+.upload-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Errors */
+.client-error,
+.server-error {
+  font-size: 0.8rem;
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.client-error:empty,
+.server-error:empty {
+  display: none;
+}
+
+/* Buttons */
+.akun-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+  background-color: #f9fafb;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Responsive Breakpoints:
+   Android: 360px, 384px, 393px, 410px, 412px
+   iPhone: 320px, 360px, 375px, 390px, 393px, 402px, 414px, 420px, 428px, 430px, 440px, 466px, 890px
+   Tablet: 768px, 800px, 820px, 834px, 1114px
+*/
+@media (max-width: 1114px) {
+  .akun-page-wrapper {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .akun-card {
+    max-width: 640px;
+    padding: 1.75rem;
+  }
+}
+
+@media (max-width: 890px) {
+  .akun-card {
+    max-width: 100%;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .akun-page-wrapper {
+    padding: 0.85rem;
+  }
+
+  .akun-card {
+    padding: 1.2rem 1rem;
+    border-radius: 12px;
+  }
+
+  .akun-title {
+    font-size: 1.18rem;
+  }
+
+  .akun-subtitle {
+    font-size: 0.82rem;
+  }
+
+  .profile-circle-frame {
+    width: 120px;
+    height: 120px;
+  }
+
+  .profile-circle-placeholder {
+    font-size: 2.75rem;
+  }
+
+  .profile-name {
+    font-size: 1.08rem;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .akun-actions {
+    flex-direction: column-reverse;
+  }
+}
+
+@media (max-width: 360px) {
+  .akun-page-wrapper {
+    padding: 0.6rem;
+  }
+
+  .akun-card {
+    padding: 1rem 0.75rem;
+    border-radius: 10px;
+  }
+
+  .akun-title {
+    font-size: 1.05rem;
+  }
+
+  .profile-circle-frame {
+    width: 100px;
+    height: 100px;
+  }
+
+  .profile-circle-placeholder {
+    font-size: 2.25rem;
+  }
+
+  .form-control {
+    padding: 0.58rem 0.65rem;
+    font-size: 0.82rem;
+  }
+}
